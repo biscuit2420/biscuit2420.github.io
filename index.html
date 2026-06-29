@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aaryan Sethi — Insurtech Developer & BI Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e0e;
+    --surface: #161616;
+    --surface-2: #1e1e1e;
+    --border: #2a2a2a;
+    --text: #f0ede8;
+    --muted: #888;
+    --accent: #c8f04a;
+    --accent-dim: #1a2200;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Layout */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(14,14,14,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero {
+    padding: 140px 0 80px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 8vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-bio {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 32px;
+    line-height: 1.8;
+  }
+  .hero-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary {
+    background: var(--accent);
+    color: #0e0e0e;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #d4f55c; color: #0e0e0e; border-color: #d4f55c; }
+  .btn svg { width: 14px; height: 14px; }
+
+  /* Sections */
+  section {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .skill {
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--surface);
+    font-family: var(--mono);
+    transition: all 0.15s;
+  }
+  .skill:hover { border-color: var(--accent); color: var(--accent); }
+  .skill.core {
+    border-color: #2a3a00;
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  /* Projects */
+  .projects { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .project-card {
+    background: var(--surface);
+    padding: 28px 32px;
+    transition: background 0.15s;
+  }
+  .project-card:hover { background: var(--surface-2); }
+  .project-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .project-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .project-type {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .type-ai { background: #1a0a2e; color: #b794f4; border: 1px solid #3b2060; }
+  .type-bi { background: #001a2e; color: #63b3ed; border: 1px solid #003060; }
+  .type-auto { background: #001a10; color: #68d391; border: 1px solid #00401a; }
+  .project-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #555;
+    padding: 3px 8px;
+    border: 1px solid #222;
+    border-radius: 3px;
+  }
+
+  /* Experience */
+  .exp-list { display: flex; flex-direction: column; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 3px;
+  }
+  .exp-role {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .exp-company {
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .exp-detail {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Education */
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .edu-degree { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--text); margin-bottom: 4px; }
+  .edu-uni { font-size: 13px; color: var(--accent); }
+  .edu-year { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* Footer */
+  footer {
+    padding: 48px 0;
+    text-align: center;
+  }
+  footer p { font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .exp-item { grid-template-columns: 1fr; gap: 4px; }
+    .edu-card { flex-direction: column; }
+    .project-top { flex-direction: column; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <span class="nav-logo">aaryan.sethi</span>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="hero">
+    <p class="hero-eyebrow">Available for remote work</p>
+    <h1>Insurtech developer<br>&amp; <em>BI analyst</em></h1>
+    <p class="hero-bio">Building AI-powered underwriting systems and data analytics tools. Insurance graduate with hands-on experience across the full stack — from LLM-based risk engines to Power BI dashboards.</p>
+    <div class="hero-links">
+      <a href="https://www.linkedin.com/in/aaryan-sethi-9896b1234/" target="_blank" class="btn-primary btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/biscuit2420" target="_blank" class="btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:aaryansethi@email.com" class="btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        Email me
+      </a>
+    </div>
+  </div>
+
+  <section>
+    <p class="section-label">Skills</p>
+    <div class="skills-grid">
+      <span class="skill core">Power BI</span>
+      <span class="skill core">Python</span>
+      <span class="skill core">FastAPI</span>
+      <span class="skill core">AI / LLMs</span>
+      <span class="skill">SQL</span>
+      <span class="skill">DAX</span>
+      <span class="skill">Data analytics</span>
+      <span class="skill">Insurance underwriting</span>
+      <span class="skill">Risk assessment</span>
+      <span class="skill">Groq / LLaMA</span>
+      <span class="skill">Jinja2</span>
+      <span class="skill">SQLite</span>
+      <span class="skill">REST APIs</span>
+      <span class="skill">Data modelling</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <div class="projects">
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-name">Underwriter AI</span>
+          <span class="project-type type-ai">AI · Insurtech</span>
+        </div>
+        <p class="project-desc">Full-stack AI-powered insurance underwriting platform covering health, life, and motor insurance. Features LLM-based automated risk scoring, policy comparison engine, claim registration workflows, and an Indian insurer recommendation database.</p>
+        <div class="project-stack">
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">SQLite</span>
+          <span class="stack-tag">Groq / LLaMA</span>
+          <span class="stack-tag">Jinja2</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">REST API</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-name">Insurance analytics dashboard</span>
+          <span class="project-type type-bi">BI · Analytics</span>
+        </div>
+        <p class="project-desc">Business intelligence dashboards for tracking underwriting performance, claim trends, and portfolio risk metrics across health, life, and motor insurance lines. Built to support data-driven decisions for brokers and underwriters.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Power BI</span>
+          <span class="stack-tag">SQL</span>
+          <span class="stack-tag">DAX</span>
+          <span class="stack-tag">Data modelling</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-name">LinkedIn job alert bot</span>
+          <span class="project-type type-auto">Automation</span>
+        </div>
+        <p class="project-desc">Python automation bot that monitors LinkedIn job listings and sends real-time SMS alerts via Twilio for targeted roles and locations in Delhi NCR.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Twilio</span>
+          <span class="stack-tag">Web scraping</span>
+          <span class="stack-tag">Automation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <p class="section-label">Experience</p>
+    <div class="exp-list">
+      <div class="exp-item">
+        <span class="exp-date">2024 – present</span>
+        <div>
+          <p class="exp-role">Developer intern — AI underwriting platform</p>
+          <p class="exp-company">Anand Rathi Brokers</p>
+          <p class="exp-detail">Built an end-to-end AI underwriting platform from scratch covering health, life, and motor insurance with automated risk scoring, policy comparison, and claims workflows.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <span class="exp-date">2023</span>
+        <div>
+          <p class="exp-role">Cybersecurity intern</p>
+          <p class="exp-company">PolicyBazaar</p>
+          <p class="exp-detail">Worked on cybersecurity operations within one of India's largest insurance aggregator platforms.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <span class="exp-date">2023</span>
+        <div>
+          <p class="exp-role">Service advisor</p>
+          <p class="exp-company">British Airways</p>
+          <p class="exp-detail">Customer-facing service advisory role with a global airline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Education</p>
+    <div class="edu-card">
+      <div>
+        <p class="edu-degree">B.A. Hons — Insurance & Banking</p>
+        <p class="edu-uni">Amity University</p>
+      </div>
+      <span class="edu-year">2024</span>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom: none;">
+    <p class="section-label">Contact</p>
+    <h2 style="font-family: var(--serif); font-size: 32px; font-weight: 400; margin-bottom: 16px;">Open to remote work globally</h2>
+    <p style="color: var(--muted); font-size: 14px; max-width: 420px; margin-bottom: 28px;">Looking for freelance projects, remote internships, or collaborations in insurtech and data analytics.</p>
+    <div class="hero-links">
+      <a href="https://www.linkedin.com/in/aaryan-sethi-9896b1234/" target="_blank" class="btn-primary btn">Connect on LinkedIn</a>
+      <a href="https://github.com/biscuit2420" target="_blank" class="btn">View GitHub</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p>Built by Aaryan Sethi · <a href="https://github.com/biscuit2420" target="_blank">github.com/biscuit2420</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
